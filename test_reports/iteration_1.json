@@ -1,0 +1,30 @@
+{
+  "summary": "Latency-sensitive first-finish smoke test of Momentum MVP. Backend endpoints (auth, tasks, habits, rewards, sessions, stats, AI) verified via HTTP; XP formula for hard/p1/30min correctly returns 72 (50+15+2+5). Frontend flows verified via Playwright with fresh registration and demo account: dashboard, tasks, habits, rewards, deep-work timer, AI coach chat, evening review, and theme controls all functional.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "POST /api/auth/register returns token + user with xp_balance=0",
+    "POST /api/auth/login: wrong pw -> 401; correct -> 200",
+    "GET /api/auth/me: 200 with Bearer; 403 without (FastAPI default for missing HTTPBearer)",
+    "POST /api/tasks + GET /api/tasks + POST /api/tasks/{id}/complete work; XP=72 for hard/p1/30min matches spec",
+    "POST /api/habits + POST /api/habits/{id}/check toggles: first call checked=true +5XP, second call checked=false",
+    "GET /api/rewards/catalog returns 14 items; POST /api/rewards/redeem returns 400 with 'Need X more XP' for insufficient balance",
+    "POST /api/sessions logs 25min -> xp_awarded=30",
+    "GET /api/stats/dashboard returns all required keys incl. series_7d length 7",
+    "POST /api/ai/chat, /api/ai/plan-day, /api/ai/evening-review return valid Claude Sonnet 4.5 responses; GET /api/ai/messages persists history",
+    "Landing page loads with hero + CTA",
+    "Register form (register-name/email/password-input + register-submit-btn) creates account and redirects to /app; XP pill visible",
+    "Dashboard renders (dashboard-page, ai-plan-btn, XP/Streak/Focus/Completion cards, 7-day chart)",
+    "Tasks page: task-title-input + task-add-btn adds task; task-toggle-{id} completes and toast shows XP",
+    "Habits page: habit-name-input + habit-add-btn creates habit; habit-check-{id} works",
+    "Rewards page: 14 reward cards rendered; rewards-balance testid present",
+    "Deep Work (/app/focus): timer-display shows 25:00, timer-toggle-btn counts down (25:00->24:59), timer-reset-btn resets, presets change duration",
+    "AI Coach (/app/coach): chat-input + chat-send-btn produces msg-assistant reply; evening-review-btn populates review-panel",
+    "Settings page shows Light/Dark theme buttons; login as demo user shows persisted XP=72"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Route paths are /app/focus and /app/coach (not deep-work / ai-coach as originally listed in review request). Test IDs on register/login forms are prefixed (register-*, login-*). No blockers; MVP ready for first finish."
+}

@@ -1,34 +1,18 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* App-level custom styles - most styling handled via Tailwind + index.css */
+.grid-bg {
+    background-image:
+        linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7), rgba(0,0,0,0));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.ring-track {
+    stroke: hsl(var(--muted));
 }
-
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
-
-.App-link {
-    color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.ring-fill {
+    stroke: hsl(var(--accent));
+    transition: stroke-dashoffset 0.6s ease-out;
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
 }
